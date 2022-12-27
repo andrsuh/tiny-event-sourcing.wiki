@@ -1,3 +1,16 @@
+## 2.2.2 Release
+#### December 26, 2022
+### What's new:
+
+Removed method ```updateSerial``` in ```EventSourcingService```. Added overloaded versions of the ```create``` and ```update``` methods which now allow to pass the command that creates more than one event (list of events).
+
+Usage example:
+```kotlin
+val eventList = testEventService.update(aggregateId) {
+   it.commandThatReturnsListOfEvents()
+}
+```
+
 ## 2.1.1 Release
 #### December 18, 2022
 ### What's new:
